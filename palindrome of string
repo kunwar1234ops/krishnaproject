@@ -1,0 +1,23 @@
+#include<stdio.h>
+#include<string.h>
+int main(){
+    char str1[20], str2[20];
+    printf("enter the string that you want to check : ");
+    scanf("%s", str1);
+    
+    int len1 = strlen(str1);
+    int j = 0;
+    for(int i = len1 - 1; i >= 0; i--){
+        str2[j] = str1[i];
+        j++;
+    }
+    int len2 = strlen(str2);
+    int x = strcmp(str1, str2);
+    if(x != 0){
+        printf("string is not a palindroome ");
+        
+    }
+    else{
+        printf("string is palindrom");
+    }
+}
