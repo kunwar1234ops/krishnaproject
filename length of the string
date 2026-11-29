@@ -1,0 +1,11 @@
+#include<stdio.h>
+#include<string.h>
+int main(){
+    char str[40];
+    int len;
+    printf("enter the your name: ");
+    scanf("%s", str);
+    len = strlen(str);
+    printf("length of you name is = %d", len);
+    return 0;
+}
