@@ -1,0 +1,87 @@
+//stack push(), pop(), peek(), free(), display(); 
+#include<stdio.h>
+#include<stdlib.h>
+struct stack{
+    int *arr;
+    int size;
+    int top;
+};
+void display(struct stack *s){
+    if(s->top == -1){
+        printf("stack is empty!!\n");
+    }
+    else{
+        for(int i = s->top; i >= 0; i--){
+            printf("%d\n", s->arr[i]);
+        }
+    }
+}
+void push(struct stack *s){
+    int value;
+    if(s->top == s->size - 1){
+        printf("stack is overflow!!\n");
+    }
+    else{
+        printf("enter the value you want to add");
+        scanf("%d", &value);
+        s->top++;
+        s->arr[s->top] = value;
+    }
+}
+void pop(struct stack *s){
+    if(s->top == -1){
+        printf("stack is underflow!!\n");
+    }
+    else{
+        s->top--;
+    }
+}
+void peek(struct stack *s){
+    printf("your peek number is %d", s->arr[s->top]);
+}
+
+
+int main(){
+    
+    struct stack s;
+    s.size = 5;
+    s.top = -1;
+    s.arr = malloc(s.size * sizeof(int));
+    int num;
+    printf("enter how much element you want to add at starting in array:");
+    scanf("%d", &num);
+    for(int i = 0; i < num - 1; i++){
+        printf("enter the array: ");
+        scanf("%d", &s.arr[i]);
+        s.top++;
+    }
+    int choice;
+  
+    while(1){  
+        printf("========push,pop,display,peek=======\n");
+        printf("1.display, 2.push, 3.pop, 4.peek 5.free\n");
+        printf("enter your choice: ");
+        scanf("%d", &choice);
+        switch(choice){
+            case 1:
+                display(&s);
+                break;
+            case 2:
+                push(&s);
+                break;
+            case 3:
+                pop(&s);
+                break;
+            case 4:
+                peek(&s);
+                break;
+            case 5:
+                free(s.arr);
+                return 0;
+            default:
+                printf("invalid syntax!!\n");
+                break;
+        }
+    }
+    
+}
