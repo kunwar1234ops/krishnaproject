@@ -1,0 +1,25 @@
+#include<stdio.h>
+int main(){
+    char vowel[20] = "aeiou";
+    char str1[20]; 
+    int k = 0;
+    printf("enter the str1: ");
+    scanf("%s", str1);
+    int count;
+
+    for(int i = 0; str1[i] != '\0'; i++){
+        count = 0;
+        for(int j = 0; str1[j] != '\0'; j++){
+            if(vowel[k] == str1[j]){
+                count++;
+        
+            }    
+        }
+        if(count != 0){
+            printf("the frequeny of %c = %d\n", vowel[k], count);
+            
+        }
+    
+        k++;
+    }
+}
