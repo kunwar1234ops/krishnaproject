@@ -1,0 +1,46 @@
+#include<stdio.h>
+#define size 5
+#include<stdlib.h>
+int arr[size];
+int rear = -1;
+int front = -1;
+//inserting the element in the queue
+void enqueue(int value){
+    if(rear == size - 1){
+        printf("queue is full\n");//is full
+        return;
+        
+    }
+    if(front == -1){
+        front = 0;
+        
+    }
+    rear++;
+    arr[rear] = value;
+    
+}
+// deleteing the element from the queue
+void dequeue(){
+    if(front == -1){//is empty
+        printf("queue is empty:");
+        return;
+    }
+    printf("deleteing the element %d\n", arr[front]);
+   
+    if(front == rear){
+        front = -1; 
+        rear = -1;
+        return;
+    }
+    front++;
+}
+int main(){
+    enqueue(100);
+    enqueue(19);
+    dequeue();
+    dequeue();
+    for(int i = front; i <= rear; i++){
+        printf("%d\n", arr[i]);
+    }
+    
+}
